@@ -61,8 +61,14 @@ which path ran.
 
 **What was tested (December 2026):** a generated test GLB (simple rigged figure with `Hips/Spine/Neck/Head`
 bones and an `Idle` clip) loaded, was framed as a bust and replaced the photo, and its head followed the
-cursor. A deliberately corrupt file fell back to the photo with a console warning. A real scanned or
-generated likeness has not been tested yet, so check its framing once you have one.
+cursor. A deliberately corrupt file fell back to the photo with a console warning.
+
+A real Avaturn-generated full-body model (photo-to-avatar, rigged, exported "with animation") was tested
+next and surfaced a real bug: its idle clip doesn't keyframe the head/neck bones, so the old code — which
+only reset those bones to their rest pose when the file had *no* animation — left the cursor-follow offset
+accumulating once per frame with nothing to reset it, and the head span to an absurd angle within a couple
+of seconds. Fixed by always resetting head/neck to their captured rest pose before applying the look offset,
+regardless of whether the file is animated. With that fix the Avaturn model framed and tracked correctly.
 
 To check your model before publishing: run `npm run dev`, open the site, and confirm `data-avatar="ready"`
 on the hero. Move the cursor around and watch the head follow.

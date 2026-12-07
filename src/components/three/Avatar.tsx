@@ -66,13 +66,16 @@ export default function Avatar({ url, autoSway = false }: { url: string; autoSwa
 
     const animated = names.length > 0;
     const breathe = animated ? 0 : Math.sin(t * 1.3) * 0.015;
+    // Reset to the captured rest pose every frame before layering the look offset: some
+    // animation clips don't keyframe the head/neck at all, so without this the "-=" / "+="
+    // below would accumulate once per frame instead of staying a stable offset.
     if (head) {
-      if (!animated && rest.head) head.rotation.copy(rest.head);
+      if (rest.head) head.rotation.copy(rest.head);
       head.rotation.x -= look.current.y * 0.3;
       head.rotation.y += look.current.x * 0.5;
     }
     if (neck) {
-      if (!animated && rest.neck) neck.rotation.copy(rest.neck);
+      if (rest.neck) neck.rotation.copy(rest.neck);
       neck.rotation.x += breathe - look.current.y * 0.08;
       neck.rotation.y += look.current.x * 0.15;
     }
