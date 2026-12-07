@@ -27,7 +27,6 @@ function ProjectRow({ p, n, feature }: { p: Project; n: number; feature: boolean
             {String(n).padStart(2, '0')}
           </span>
           <span className="eyebrow">{p.category}</span>
-          {p.period && <span className="eyebrow text-paper-dim">· {p.period}</span>}
         </p>
         <h4 id={`p-${p.id}`} className={`mt-5 font-serif leading-[1.02] ${feature ? 'text-[2.4rem] md:text-[3.25rem]' : 'text-[2.1rem] md:text-[2.6rem]'}`}>
           <a href={href} onClick={rememberScroll} className="transition-colors hover:text-accent">
@@ -39,6 +38,12 @@ function ProjectRow({ p, n, feature }: { p: Project; n: number; feature: boolean
         <dl className="mt-7 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-line pt-5 text-sm">
           <dt className="eyebrow pt-0.5">Role</dt>
           <dd>{p.role}</dd>
+          {p.period && (
+            <>
+              <dt className="eyebrow pt-0.5">When</dt>
+              <dd>{p.period}</dd>
+            </>
+          )}
           <dt className="eyebrow pt-0.5">Stack</dt>
           <dd className="text-paper-dim">{p.tools.join(' · ')}</dd>
         </dl>
@@ -70,7 +75,7 @@ function ProjectRow({ p, n, feature }: { p: Project; n: number; feature: boolean
 export default function Projects() {
   let n = 0;
   return (
-    <section id="projects" className="border-t border-line py-28 md:py-40">
+    <section id="projects" className="border-t border-line pb-16 pt-28 md:pb-24 md:pt-40">
       <div className="container-x">
         <SectionHeading
           index="04"

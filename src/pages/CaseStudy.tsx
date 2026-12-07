@@ -271,13 +271,13 @@ export default function CaseStudy({ id }: { id: string }) {
               <ArrowLeft className="size-5 shrink-0 text-muted transition-transform duration-500 group-hover:-translate-x-1 group-hover:text-paper" />
               <span>
                 <span className="eyebrow">Previous</span>
-                <span className="mt-2 block font-serif text-2xl transition-colors group-hover:text-accent md:text-3xl">{prev.name}</span>
+                <span className="mt-2 block text-balance font-serif text-2xl transition-colors group-hover:text-accent md:text-[1.75rem]">{prev.name}</span>
               </span>
             </a>
             <a href={workHref(next.id)} className="group flex items-center justify-end gap-5 py-10 text-right md:pl-10">
               <span>
                 <span className="eyebrow">Next</span>
-                <span className="mt-2 block font-serif text-2xl transition-colors group-hover:text-accent md:text-3xl">{next.name}</span>
+                <span className="mt-2 block text-balance font-serif text-2xl transition-colors group-hover:text-accent md:text-[1.75rem]">{next.name}</span>
               </span>
               <ArrowRight className="size-5 shrink-0 text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:text-paper" />
             </a>

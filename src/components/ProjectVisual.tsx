@@ -17,13 +17,25 @@ export const stageStyle = (p: Project): CSSProperties => ({
  */
 function TypeCover({ p, wide }: { p: Project; wide: boolean }) {
   const words = p.coverWords ?? [p.short];
+  // Fewer words get a larger size, so short lists fill the card instead of leaving it empty.
+  const size = wide
+    ? 'text-[clamp(2rem,4.6vw,4rem)]'
+    : words.length <= 3
+      ? 'text-[clamp(2.4rem,5vw,4.6rem)]'
+      : 'text-[clamp(1.8rem,3.3vw,3.1rem)]';
   return (
-    <div className={`relative flex flex-col justify-between gap-8 p-6 md:p-10 ${wide ? 'min-h-[240px] md:aspect-[16/5]' : 'min-h-[240px] md:aspect-[16/10]'}`}>
+    <div
+      className={
+        wide
+          ? 'relative flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-10'
+          : 'relative flex min-h-[240px] flex-col justify-between gap-8 p-6 md:aspect-[16/10] md:p-10'
+      }
+    >
       <ol className={wide ? 'flex flex-wrap items-baseline gap-x-8 gap-y-2' : 'space-y-1'}>
         {words.map((w, i) => (
           <li
             key={w}
-            className={`font-serif leading-[0.98] ${wide ? "text-[clamp(2rem,4.6vw,4rem)]" : "text-[clamp(1.8rem,3.3vw,3.1rem)]"}`}
+            className={`font-serif leading-[0.98] ${size}`}
             style={{ color: i === 0 ? p.tint : undefined, opacity: i === 0 ? 1 : 0.42 - i * 0.04 }}
           >
             <span className="mr-3 align-top font-mono text-[0.7rem] tracking-widest text-muted">{String(i + 1).padStart(2, '0')}</span>
@@ -31,7 +43,7 @@ function TypeCover({ p, wide }: { p: Project; wide: boolean }) {
           </li>
         ))}
       </ol>
-      <p className="flex items-center gap-2 self-start rounded-full border border-line bg-ink/70 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted">
+      <p className={`flex shrink-0 items-center gap-2 self-start ${wide ? 'md:mb-2 md:self-end' : ''} rounded-full border border-line bg-ink/70 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted`}>
         <EyeOff className="size-3" /> No public screenshots
       </p>
     </div>
