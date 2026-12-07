@@ -1,0 +1,11 @@
+{
+  "name": "Sachin Panchal — Web Developer",
+  "short_name": "Sachin Panchal",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ],
+  "theme_color": "#0e0d0b",
+  "background_color": "#0e0d0b",
+  "display": "browser"
+}

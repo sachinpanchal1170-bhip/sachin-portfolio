@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+
+# Local-only material that must never be committed or deployed
+held-assets/
+_held-assets/
+preview/
+
+# Build caches
+*.tsbuildinfo

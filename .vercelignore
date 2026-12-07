@@ -1,0 +1,6 @@
+# Never upload local-only held material with the Vercel CLI
+held-assets/
+_held-assets/
+.env
+.env.local
+preview/
