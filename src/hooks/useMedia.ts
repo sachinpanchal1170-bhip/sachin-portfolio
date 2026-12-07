@@ -13,12 +13,3 @@ export function useMedia(query: string, initial = false) {
   }, [query]);
   return match;
 }
-
-export function hasWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}

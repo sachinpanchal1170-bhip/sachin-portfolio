@@ -61,7 +61,7 @@ export default function About() {
         <div className="flex w-max [animation:marquee_40s_linear_infinite] motion-reduce:[animation:none]">
           {[...marquee, ...marquee].map((m, i) => (
             <span key={i} className="flex items-center gap-10 pr-10 font-serif text-4xl text-paper/80 md:text-6xl">
-              <span className={i % 2 ? 'italic text-paper-dim' : ''}>{m}</span>
+              <span className={i % 2 ? 'text-paper-dim' : ''}>{m}</span>
               <span className="text-accent">✦</span>
             </span>
           ))}

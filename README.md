@@ -65,12 +65,7 @@ All copy is in **`src/data/content.ts`**: profile and contact, hero, about, skil
 | Résumé PDF | put the PDF in `public/` and update `profile.resume` in `content.ts` to its file name |
 | Colours, fonts | the `@theme` block in `src/index.css` |
 | Page title, description, structured data | `index.html` |
-| Portrait | replace `src/assets/source/sachin-photo.*`, adjust `crop` in `scripts/prepare-images.mjs`, run `npm run images` |
-
-## 3D hero and your personal model
-The hero shows your photograph on a lit 3D panel. It is a photo, not a 3D model of you. To use a real model,
-put a GLB at `public/models/sachin.glb`; see **`docs/3D-AVATAR.md`**.
-Without WebGL, or with *reduced motion* turned on, a static portrait is shown instead.
+| Social share image (`og-card.jpg`) | replace `src/assets/source/sachin-photo.*`, adjust `crop` in `scripts/prepare-images.mjs`, run `npm run images` |
 
 ## Deploying
 **Vercel** (`vercel.json` included): push to GitHub, then *Add New → Project → Import* on vercel.com.
@@ -89,20 +84,13 @@ src/
   data/content.ts            ← all copy, projects, repositories
   sections/                  ← Hero, About, Principles, Skills, Experience, Projects, GitHub, Process, Education, Contact, Footer
   components/
-    three/                   ← HeroScene (lazy-loaded), PortraitSlab (photo + shader), Avatar (GLB loader), pointer
     ContactForm.tsx, DeviceFrames.tsx, ProjectCover.tsx, Nav.tsx
     ui/                      ← Reveal, TiltCard, SectionHeading, ScrollProgress, BrandIcons
-  hooks/                     ← active section, media queries, WebGL detection
+  hooks/                     ← active section, media queries
 public/
-  images/ (portrait, og-card, projects/), models/, favicon, manifest, résumé
+  images/ (og-card, projects/), favicon, manifest, résumé
 scripts/                     ← prepare-images, capture-screens
 ```
-
-## Notes
-- The Three.js bundle (~290 KB gzipped) is code-split and loads after the page. The canvas pauses once the
-  hero scrolls out of view, and mobile gets a lighter scene with no shadows.
-- The browser console shows one warning from the 3D library itself (`THREE.Clock … deprecated`). It's harmless,
-  and will go away once React Three Fiber updates.
 
 ## Open items (need Sachin's confirmation)
 - **Repositories held back:** the GitHub section shows only the allowlist in `repos` (`content.ts`), currently

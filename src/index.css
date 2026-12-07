@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter-tight';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 /* ─── Design tokens ───────────────────────────────────────────
@@ -21,7 +19,7 @@
   --color-accent-soft: rgb(233 177 59 / 0.12);
 
   --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-serif: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,6 +43,7 @@
     overflow-x: hidden;
   }
   section[id] { scroll-margin-top: 4.5rem; }
+  em { font-style: normal; }
   ::selection { background: var(--color-accent); color: var(--color-ink); }
   :focus-visible {
     outline: 2px solid var(--color-accent);

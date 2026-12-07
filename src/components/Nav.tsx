@@ -38,7 +38,7 @@ export default function Nav({ current }: { current?: string }) {
       >
         <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between md:h-[4.5rem]">
           <a href="#home" className="group flex items-baseline gap-2" aria-label="Sachin Panchal — back to top">
-            <span className="font-serif text-2xl italic text-accent">sp</span>
+            <span className="font-serif text-2xl text-accent">sp</span>
             <span className="hidden text-sm tracking-tight text-paper-dim transition group-hover:text-paper sm:inline">
               Sachin Panchal
             </span>
